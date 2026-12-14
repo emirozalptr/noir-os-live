@@ -16,7 +16,7 @@ Failed weather or location requests use an in-memory 1/5/15-minute retry delay, 
 
 ## Limitations
 
-Source review and local tests reduce risk but cannot prove the absence of every vulnerability. A user's macOS, network, compiler, Open-Meteo service, and any changes made after download remain outside this repository's control. The application uses an undocumented Apple thermal API (disable it in the menu if it causes instability) and is ad hoc signed; this source package is not a notarized binary release.
+Source review, local tests and the configured automated CodeQL analysis reduce risk but cannot prove the absence of every vulnerability. Check the repository's Actions and Security tabs for actual scan results; a successful workflow does not constitute an independent security audit. A user's macOS, network, compiler, Open-Meteo service, and any changes made after download remain outside this repository's control. The application uses an undocumented Apple thermal API (disable it in the menu if it causes instability) and is ad hoc signed; this source package is not a notarized binary release.
 
 ## Before installing or redistributing
 
