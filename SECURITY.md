@@ -20,7 +20,11 @@ Source review and local tests reduce risk but cannot prove the absence of every 
 
 ## Before installing or redistributing
 
-Review the source and `build.sh`; build from a trusted checkout. Do not publish local build output, credentials, `.DS_Store`, or personal configuration files. If you fork the project, audit your changes and dependencies. Deny location permission if you do not want even approximate coordinates sent to Open-Meteo.
+I recommend reviewing the source code and `build.sh` before building NOIR OS Live. Always use a trusted copy of the repository.
+
+If you plan to fork or redistribute the project, please review your changes and dependencies, and avoid including credentials, personal configuration files, `.DS_Store`, or local build outputs.
+
+If you prefer not to share even approximate location data with Open-Meteo, you can disable the weather feature or deny location permission in macOS.
 
 ## Reporting
 
