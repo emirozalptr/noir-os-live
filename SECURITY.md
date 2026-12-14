@@ -2,7 +2,9 @@
 
 ## Scope
 
-NOIR OS Live runs as the current macOS user inside App Sandbox in V1. It does not listen on a network port, accept remote commands, install a helper, or connect to the project author. Its only application-initiated network call is the optional HTTPS weather query to `api.open-meteo.com` containing rounded coordinates. The service also sees the request's IP address. It reads local system metrics and displays them on the Mac. It stores display, weather, unit, refresh interval, and chip temperature preferences in user defaults; macOS manages location permission. The sandbox entitlements allow outgoing network requests and location access subject to user permission, but grant no incoming network server permission. Manual testing across displays and macOS versions remains necessary.
+I designed NOIR OS Live to keep system metrics and preferences local, with an optional weather feature. This document explains its permissions, network behavior, limitations, and how to report security concerns.
+
+NOIR OS Live runs as the current macOS user inside App Sandbox. It does not listen on a network port, accept remote commands, install a helper, or connect to the project author. Its only application-initiated network call is the optional HTTPS weather query to `api.open-meteo.com` containing rounded coordinates. The service also sees the request's IP address. It reads local system metrics and displays them on the Mac. It stores display, weather, unit, refresh interval, and chip temperature preferences in user defaults; macOS manages location permission. The sandbox entitlements allow outgoing network requests and location access subject to user permission, but grant no incoming network server permission. Manual testing across displays and macOS versions remains necessary.
 
 The app opens only Apple's installed Terminal and Activity Monitor applications and the local `/Applications` folder when the user clicks a shortcut. Opening Terminal does not execute a shell command. No downloaded code or third-party runtime package is part of the build.
 
@@ -16,13 +18,13 @@ Failed weather or location requests use an in-memory 1/5/15-minute retry delay, 
 
 Source review and local tests reduce risk but cannot prove the absence of every vulnerability. A user's macOS, network, compiler, Open-Meteo service, and any changes made after download remain outside this repository's control. The application uses an undocumented Apple thermal API (disable it in the menu if it causes instability) and is ad hoc signed; this source package is not a notarized binary release.
 
-## Before publishing or installing
+## Before installing or redistributing
 
 Review the source and `build.sh`; build from a trusted checkout. Do not publish local build output, credentials, `.DS_Store`, or personal configuration files. If you fork the project, audit your changes and dependencies. Deny location permission if you do not want even approximate coordinates sent to Open-Meteo.
 
 ## Reporting
 
-Until the maintainer configures a private security reporting channel, avoid putting exploit details or personal information in a public issue. The repository owner should enable GitHub private vulnerability reporting before publication and document the contact route here.
+If you discover a security vulnerability, please report it responsibly. If GitHub offers a **Report a vulnerability** button in the repository’s [Security tab](https://github.com/emirozalptr/noir-os-live/security), use it to submit a private report. If that option is unavailable, please open an issue requesting a private contact method without including vulnerability details, exploit code, or personal information. I appreciate responsible reports and will review them as availability permits.
 
 The thermal interface initializes once and serializes sensor access; missing symbols, denied access, or unavailable readings produce a dash. Network counters use macOS 64-bit interface statistics. Resizing the preview rebuilds only its animation layers. Timers and notification observers are removed at termination, and a closed preview releases its view.
 

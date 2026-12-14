@@ -1,26 +1,24 @@
 # NOIR OS Live
 
-A local macOS desktop display for Apple Silicon. V1.1 adds four color themes, animation controls, and optional local metrics. It places an animated interface behind desktop icons, with CPU, memory, 64-bit interface network activity, chip temperature (when available), and optional local weather. It is an application, not an operating system.
+NOIR OS Live is a local-first animated desktop companion for Apple Silicon Macs. V1.1 adds four color themes, animation controls, and optional local metrics. It places an animated interface behind desktop icons, with CPU, memory, 64-bit interface network activity, chip temperature (when available), and optional local weather. It is an application, not an operating system.
 
 ## Themes
 
 ### Emerald
-[Screenshots/emerald.gif]
+![Emerald theme](Screenshots/emerald.gif)
 
 ### Amber
-[Screenshots/amber.gif]
+![Amber theme](Screenshots/amber.gif)
 
 ### Blue
-[Screenshots/blue.gif]
+![Blue theme](Screenshots/blue.gif)
 
 ### Red
-[Screenshots/red.gif]
+![Red theme](Screenshots/red.gif)
 
 ## About the project
 
 NOIR OS Live is my first software project. The name **NOIR** is inspired by a character from *Welcome to the Game II*—I wanted my Mac desktop to carry a bit of that live, atmospheric feel instead of sitting behind a static wallpaper, which is how the radar and system telemetry layout came together. I designed the interface myself and built it with AI assistance as a way to learn Swift and macOS development, refining the themes, shortcut toggles, and battery controls through everyday use on my own Mac.
-
-
 
 ## Requirements and installation
 
@@ -50,4 +48,4 @@ The V1.1 controls add no network destination, listening port, third-party depend
 
 ## Distribution
 
-This repository is prepared for source distribution. The locally produced app is not a notarized public binary. A future binary release should use a trusted Developer ID and Apple's notarization process, with a separate release review. Code and documentation are MIT licensed (see `LICENSE`). The icon is excluded; see `Assets/README.md` for its separate permission.
+I currently distribute NOIR OS Live as source code. The locally produced app is not a notarized public binary. For a future binary release, I plan to use Developer ID signing and Apple's notarization process. Code and documentation are MIT licensed (see `LICENSE`). The icon is excluded; see `Assets/README.md` for its separate permission.
