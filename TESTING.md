@@ -26,3 +26,15 @@
 - Hide desktop shortcuts from Settings and the menu; confirm both controls stay in sync and the shortcuts remain hidden when another app is frontmost.
 - Compare Slow, Normal, and Fast animation; enable pause on battery, unplug a MacBook, and confirm animation pauses and resumes on external power.
 - Toggle extra metrics; check disk percentage/free space, battery/charging state, and uptime. On a desktop Mac, battery should be omitted.
+
+## Performance baseline (manual, results not yet recorded)
+
+Use the same Mac, macOS version, display resolution/refresh rate, power source, theme and weather settings for comparisons. Record the tested commit, hardware, display count and background workload. Allow two minutes to settle, then observe each condition for at least five minutes in Activity Monitor.
+
+- Baseline: quit NOIR; record system CPU, memory pressure and energy impact.
+- Normal: launch NOIR with one visible desktop at Normal speed; record process CPU (% of one core), memory (MB), energy impact and GPU time if available.
+- Paused: pause animation and repeat under otherwise identical conditions.
+- Covered: cover the desktop with a normal window and repeat; note whether macOS reports occlusion.
+- Optional: repeat with multiple displays, preview open, and pause on battery enabled. Check memory again after closing preview and after a longer session.
+
+Record typical and peak values and distinguish process measurements from whole-system measurements. Energy Impact is a relative indicator, not watts or battery life. Do not infer GPU utilization from CPU measurements. No benchmark results are claimed until these checks are performed on real hardware.
