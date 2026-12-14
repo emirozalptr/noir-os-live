@@ -1,0 +1,26 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Focused tests
+        run: zsh test.sh
+      - name: Build signed app
+        run: zsh build.sh
+        env:
+          NOIR_BUILD_DIR: ${{ runner.temp }}/noir-os-live-build
+      - name: Verify code signature
+        run: codesign --verify --deep --strict "$RUNNER_TEMP/noir-os-live-build/NOIR OS Live.app"
+        env:
+          NOIR_BUILD_DIR: ${{ runner.temp }}/noir-os-live-build
